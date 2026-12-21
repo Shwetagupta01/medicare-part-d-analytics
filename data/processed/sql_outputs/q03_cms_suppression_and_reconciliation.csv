@@ -1,0 +1,6 @@
+claim_volume_tier,provider_drug_rows,suppressed_bene_rows,suppressed_bene_row_pct,total_claims,total_drug_cost_usd,official_cms_2023_claims,official_cms_2023_spend_usd,claims_coverage_pct,spend_coverage_pct
+0. 2023 Overall Reconciliation (Provider-and-Drug vs Drug Summary),26794878.0,14757509.0,55.08,1393568104.0,212689454816.12,1616688565.0,275808918752.7,86.2,77.11
+1. Low Volume (11-20 claims),11080808.0,9539408.0,86.09,161153593.0,46412171103.36,,,11.56,21.82
+2. Moderate-Low (21-50 claims),8950234.0,4842607.0,54.11,284275684.0,61169017536.6,,,20.4,28.76
+3. Mid Volume (51-150 claims),5029605.0,370597.0,7.37,421005765.0,59995838117.11,,,30.21,28.21
+4. High Volume (>150 claims),1734231.0,4897.0,0.28,527133062.0,45112428059.05,,,37.83,21.21

@@ -1,0 +1,43 @@
+brand_name,generic_name,spec_rank_for_drug,specialty,distinct_prescribers,total_claims,total_30day_fills,total_drug_cost_usd,pct_of_drug_2023_spend,avg_cost_per_claim_usd,avg_cost_per_30day_fill_usd
+Eliquis,Apixaban,1,Cardiology,21320,5043465.0,9469044.8,5464551819.52,31.42,1083.49,577.1
+Eliquis,Apixaban,2,Internal Medicine,55676,4730419.0,6908916.4,3486983112.34,20.05,737.14,504.71
+Eliquis,Apixaban,3,Family Practice,57865,3969628.0,5915121.3,3050216607.28,17.54,768.39,515.66
+Eliquis,Apixaban,4,Nurse Practitioner,56018,3020194.0,4634369.5,2537212179.47,14.59,840.08,547.48
+Eliquis,Apixaban,5,Physician Assistant,19007,983100.0,1627550.6,912539397.19,5.25,928.23,560.68
+Eliquis,Apixaban,6,Clinical Cardiac Electrophysiology,2384,684064.0,1253019.4,725280549.13,4.17,1060.25,578.83
+Ozempic,Semaglutide,1,Family Practice,43854,1828197.0,2488903.8,2342244815.68,27.44,1281.18,941.07
+Ozempic,Semaglutide,2,Internal Medicine,32460,1627213.0,2254122.1,2132921428.03,24.99,1310.78,946.23
+Ozempic,Semaglutide,3,Nurse Practitioner,30922,1290828.0,1773251.3,1699005424.09,19.91,1316.21,958.13
+Ozempic,Semaglutide,4,Endocrinology,5504,893217.0,1396572.7,1369346595.99,16.04,1533.05,980.51
+Ozempic,Semaglutide,5,Physician Assistant,10687,436546.0,603118.5,575244691.23,6.74,1317.72,953.78
+Ozempic,Semaglutide,6,Cardiology,1504,73995.0,98979.2,92810234.12,1.09,1254.28,937.67
+Jardiance,Empagliflozin,1,Family Practice,48153,2022785.0,3768088.4,2181468868.97,27.16,1078.45,578.93
+Jardiance,Empagliflozin,2,Internal Medicine,38828,1994858.0,3732336.9,2133214952.63,26.56,1069.36,571.55
+Jardiance,Empagliflozin,3,Nurse Practitioner,33251,1241858.0,2176065.1,1303050323.67,16.22,1049.27,598.81
+Jardiance,Empagliflozin,4,Endocrinology,5322,663416.0,1311561.8,797556911.77,9.93,1202.2,608.1
+Jardiance,Empagliflozin,5,Cardiology,10391,572088.0,1061574.6,624736985.74,7.78,1092.03,588.5
+Jardiance,Empagliflozin,6,Physician Assistant,11545,422934.0,774050.3,466166116.04,5.8,1102.22,602.24
+Trelegy Ellipta,Fluticasone/Umeclidin/Vilanter,1,Pulmonary Disease,7522,1524460.0,2041011.0,1361840754.7,33.95,893.33,667.24
+Trelegy Ellipta,Fluticasone/Umeclidin/Vilanter,2,Nurse Practitioner,18135,825664.0,1084986.6,727816350.71,18.14,881.49,670.81
+Trelegy Ellipta,Fluticasone/Umeclidin/Vilanter,3,Family Practice,24378,798885.0,1061215.7,706892379.27,17.62,884.85,666.12
+Trelegy Ellipta,Fluticasone/Umeclidin/Vilanter,4,Internal Medicine,18612,784328.0,1042234.2,690999832.75,17.22,881.01,663.0
+Trelegy Ellipta,Fluticasone/Umeclidin/Vilanter,5,Physician Assistant,6022,248427.0,327661.9,218525633.2,5.45,879.64,666.92
+Trelegy Ellipta,Fluticasone/Umeclidin/Vilanter,6,Critical Care (Intensivists),912,135123.0,181870.0,121512371.47,3.03,899.27,668.13
+Humira(Cf) Pen,Adalimumab,1,Rheumatology,3727,216238.0,229255.2,1854673063.21,47.72,8577.0,8089.99
+Humira(Cf) Pen,Adalimumab,2,Gastroenterology,2195,46151.0,48181.5,455571108.08,11.72,9871.32,9455.31
+Humira(Cf) Pen,Adalimumab,3,Dermatology,1751,39246.0,40095.2,412990363.37,10.63,10523.12,10300.24
+Humira(Cf) Pen,Adalimumab,4,Nurse Practitioner,1375,42794.0,44532.2,398171663.97,10.25,9304.38,8941.21
+Humira(Cf) Pen,Adalimumab,5,Physician Assistant,1407,40239.0,41972.5,393705115.61,10.13,9784.17,9380.07
+Humira(Cf) Pen,Adalimumab,6,Internal Medicine,775,28572.0,29883.9,246194588.4,6.33,8616.64,8238.37
+Entresto,Sacubitril/Valsartan,1,Cardiology,17150,1362271.0,2388553.8,1604053476.44,54.61,1177.48,671.56
+Entresto,Sacubitril/Valsartan,2,Nurse Practitioner,10216,479288.0,760682.3,502273495.29,17.1,1047.96,660.29
+Entresto,Sacubitril/Valsartan,3,Internal Medicine,10244,328645.0,459168.5,271502000.1,9.24,826.13,591.29
+Entresto,Sacubitril/Valsartan,4,Physician Assistant,2913,130316.0,215299.8,143175913.09,4.87,1098.68,665.01
+Entresto,Sacubitril/Valsartan,5,Family Practice,7485,191487.0,248602.8,141518728.53,4.82,739.05,569.26
+Entresto,Sacubitril/Valsartan,6,Advanced Heart Failure and Transplant Cardiology,705,112014.0,199661.0,134618435.42,4.58,1201.8,674.24
+Dupixent Pen,Dupilumab,1,Dermatology,3261,92965.0,95737.9,362300410.15,41.14,3897.17,3784.29
+Dupixent Pen,Dupilumab,2,Physician Assistant,1596,40301.0,41208.3,156309862.83,17.75,3878.56,3793.16
+Dupixent Pen,Dupilumab,3,Nurse Practitioner,975,24463.0,25022.6,95414435.7,10.84,3900.36,3813.13
+Dupixent Pen,Dupilumab,4,Pulmonary Disease,1025,24545.0,25212.7,95281632.98,10.82,3881.92,3779.11
+Dupixent Pen,Dupilumab,5,Allergy/ Immunology,918,22134.0,22725.5,86645376.46,9.84,3914.58,3812.69
+Dupixent Pen,Dupilumab,6,Otolaryngology,349,6693.0,6883.3,25744452.29,2.92,3846.47,3740.13

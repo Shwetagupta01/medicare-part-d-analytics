@@ -1,0 +1,8 @@
+brand_generic_proxy,brand_generic_rule_detail,distinct_brand_generic_pairs,provider_drug_rows,total_claims,claims_share_pct,total_30day_fills,fills_30day_share_pct,total_drug_cost_usd,spend_share_pct,avg_cost_per_claim_usd,avg_cost_per_30day_fill_usd
+Brand,Brand,1887,3835784.0,152778027.0,10.96,225794521.1,8.78,179195301702.72,84.25,1172.91,793.62
+Generic,Generic - Exact Match,691,18428364.0,1064288868.0,76.37,2049989721.9,79.73,26165019056.41,12.3,24.58,12.76
+Generic,Generic - Salt/Release Normalized,213,1880815.0,70846037.0,5.08,116121042.0,4.52,2761197692.0,1.3,38.97,23.78
+Generic,Generic - Formulation Suffix,103,1474925.0,57515631.0,4.13,98373225.1,3.83,2713295879.94,1.28,47.17,27.58
+Generic,Generic - Combo Hyphen/Slash,64,970432.0,43278762.0,3.11,71386235.4,2.78,1367192857.04,0.64,31.59,19.15
+Medical Device / Supply,Medical Device / Supply,185,203662.0,4845874.0,0.35,9321233.2,0.36,486000500.4,0.23,100.29,52.14
+Generic,Generic - Truncated Match,1,896.0,14905.0,0.0,25774.5,0.0,1447127.61,0.0,97.09,56.15

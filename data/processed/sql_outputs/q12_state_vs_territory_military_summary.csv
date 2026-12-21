@@ -1,0 +1,5 @@
+state_group,partition_count,state_codes_included,provider_drug_rows,sum_distinct_prescribers,total_claims,claims_share_pct,total_drug_cost_usd,spend_share_pct,avg_cost_per_claim_usd,brand_spend_share_pct
+50 US States + DC,51,"CA, NY, FL, TX, PA, OH, NC, MI, IL, GA, NJ, MA, TN, IN, MO, VA, AL, KY, SC, AZ, WI, LA, WA, CT, MD, MN, CO, OK, MS, OR, AR, IA, KS, WV, NV, NE, ME, UT, NM, ID, NH, HI, DE, RI, SD, MT, DC, VT, ND, AK, WY",26443399.0,1094581.0,1365147861.0,97.9606,210167222380.96,98.8141,153.95,84.27
+US Territories & Freely Associated,6,"PR, VI, GU, MP, AS, FM",348443.0,9292.0,28291484.0,2.0301,2505174886.24,1.1779,88.55,82.88
+Foreign / Unknown (ZZ/XX),2,"XX, ZZ",1664.0,118.0,74319.0,0.0053,8825047.31,0.0041,118.75,82.88
+Military (AA/AE/AP),3,"AP, AE, AA",1372.0,171.0,54440.0,0.0039,8232501.61,0.0039,151.22,84.94

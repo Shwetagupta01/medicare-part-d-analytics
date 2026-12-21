@@ -1,0 +1,41 @@
+section,rank_in_section,rank_yoy_23_24_spike,brand_name,generic_name,brand_generic_proxy,multiple_routes,manufacturer_count,spend_2024_usd,claims_2024,unit_cost_2020_usd,unit_cost_2023_usd,unit_cost_2024_usd,unit_cost_yoy_chg_23_24_pct,unit_cost_4yr_cagr_20_24_pct,outlier_flag_2024,anomaly_exclusion_reason
+1_CLEAN_UNIT_PRICE_LEADERS,1,4,Avodart,Dutasteride,Brand,False,2,6811784.16,3010,,16.9583,34.8785,105.67,105.67,0,
+1_CLEAN_UNIT_PRICE_LEADERS,2,2,Prednisolone,Prednisolone,Generic,False,5,1919216.27,19699,0.124,0.5736,1.6668,190.61,91.47,0,
+1_CLEAN_UNIT_PRICE_LEADERS,3,496,Ultomiris,Ravulizumab-Cwvz,Brand,False,1,232936290.52,3951,254.7984,2218.0268,2110.4874,-4.85,69.65,0,
+1_CLEAN_UNIT_PRICE_LEADERS,4,988,Clemastine Fumarate,Clemastine Fumarate,Generic,False,4,19938824.96,7234,1.0211,8.8689,6.6317,-25.23,59.64,0,
+1_CLEAN_UNIT_PRICE_LEADERS,5,38,Xpovio,Selinexor,Brand,False,1,98217996.64,3428,1318.119,5276.8376,6013.16,13.95,46.15,0,
+1_CLEAN_UNIT_PRICE_LEADERS,6,8,Coreg Cr,Carvedilol Phosphate,Brand,False,3,8709775.36,4102,7.691,21.1494,32.0465,51.52,42.87,0,
+1_CLEAN_UNIT_PRICE_LEADERS,7,109,Trimethoprim,Trimethoprim,Generic,False,4,10161641.55,186969,0.3491,1.0839,1.1152,2.88,33.69,0,
+1_CLEAN_UNIT_PRICE_LEADERS,8,18,Qutenza,Capsaicin/Skin Cleanser,Brand,False,1,21347581.39,6290,990.7466,2395.7485,3018.606,26.0,32.12,0,
+1_CLEAN_UNIT_PRICE_LEADERS,9,41,Lovaza,Omega-3 Acid Ethyl Esters,Brand,False,1,7055048.89,4393,,6.4374,7.1826,11.58,31.53,0,
+1_CLEAN_UNIT_PRICE_LEADERS,10,933,Meperidine HCl,Meperidine HCl,Generic,False,3,1111439.28,1692,3.7415,14.0279,10.8848,-22.41,30.6,0,
+1_CLEAN_UNIT_PRICE_LEADERS,11,7,Insulin Glargine Solostar,"Insulin Glargine,Hum.Rec.Anlog",Brand,False,1,5333732.72,34198,,11.805,19.7608,67.39,29.04,0,
+1_CLEAN_UNIT_PRICE_LEADERS,12,33,Diclofenac Potassium,Diclofenac Potassium,Generic,False,17,72714041.47,369447,0.825,1.7912,2.0664,15.37,25.8,0,
+1_CLEAN_UNIT_PRICE_LEADERS,13,9,Zejula,Niraparib Tosylate,Brand,False,1,224142912.76,11448,245.257,396.2091,598.8386,51.14,25.0,0,
+1_CLEAN_UNIT_PRICE_LEADERS,14,154,Meropenem,Meropenem,Generic,False,13,17498299.91,94400,1.81,4.2427,4.3117,1.63,24.23,0,
+1_CLEAN_UNIT_PRICE_LEADERS,15,17,Ceftriaxone,Ceftriaxone In Is-Osm Dextrose,Generic,False,2,1022527.53,8938,5.435,10.1732,12.8485,26.3,24.0,0,
+1_CLEAN_UNIT_PRICE_LEADERS,16,14,Lumakras,Sotorasib,Brand,False,1,153620120.69,8675,,111.4615,146.1613,31.13,23.38,0,
+1_CLEAN_UNIT_PRICE_LEADERS,17,57,Paxil,Paroxetine HCl,Brand,False,1,1668362.06,2944,4.0622,8.8274,9.4004,6.49,23.34,0,
+1_CLEAN_UNIT_PRICE_LEADERS,18,341,Entyvio,Vedolizumab,Brand,False,1,129249635.04,14773,3518.2922,8230.9659,8062.7829,-2.04,23.04,0,
+1_CLEAN_UNIT_PRICE_LEADERS,19,704,Amlodipine-Valsartan-HCTZ,Amlodipine/Valsartan/HCThiazid,Generic,False,2,10590639.0,27072,2.4465,6.1871,5.5777,-9.85,22.88,0,
+1_CLEAN_UNIT_PRICE_LEADERS,20,11,Carafate,Sucralfate,Brand,False,1,1257911.24,2941,0.5451,0.8763,1.238,41.28,22.76,0,
+1_CLEAN_UNIT_PRICE_LEADERS,21,10,Erleada,Apalutamide,Brand,False,1,1386301873.3,95580,105.5091,156.5844,233.3306,49.01,21.95,0,
+1_CLEAN_UNIT_PRICE_LEADERS,22,722,Contrave,Naltrexone HCl/Bupropion HCl,Brand,False,1,1907632.25,2365,2.2866,5.5723,4.9836,-10.56,21.5,0,
+1_CLEAN_UNIT_PRICE_LEADERS,23,25,Wegovy,Semaglutide,Brand,False,1,301283291.4,211575,,496.2511,602.09,21.33,21.33,0,
+1_CLEAN_UNIT_PRICE_LEADERS,24,27,Dermacinrx Lidocan,Lidocaine,Brand,False,1,4834603.75,1567,,43.7091,52.448,19.99,19.99,0,
+1_CLEAN_UNIT_PRICE_LEADERS,25,515,Lactulose,Lactulose,Generic,False,11,60476618.87,1544889,0.1546,0.3357,0.318,-5.25,19.76,0,
+2_FLAGGED_OR_EUA_ANOMALIES,1,1,Lagevrio (Eua),Molnupiravir,Brand,False,1,120713773.57,206734,,0.747,14.6137,1856.33,672.26,0,EUA Commercialization Transition
+2_FLAGGED_OR_EUA_ANOMALIES,2,3,Trudhesa,Dihydroergotamine Mesylate,Brand,False,1,5646780.53,1102,,243.6653,783.1873,221.42,84.39,1,CMS Outlier Flag 2024
+2_FLAGGED_OR_EUA_ANOMALIES,3,24,Paxlovid (Eua),Nirmatrelvir/Ritonavir,Brand,False,1,2727337.05,260304,,0.3686,0.3805,3.23,51.0,0,EUA Commercialization Transition
+2_FLAGGED_OR_EUA_ANOMALIES,4,2,Ampicillin Sodium,Ampicillin Sodium,Generic,True,15,4668093.76,22398,3.4652,3.6092,13.7267,280.33,41.08,1,CMS Outlier Flag 2024 + Multiple Routes (*)
+2_FLAGGED_OR_EUA_ANOMALIES,5,61,Teflaro,Ceftaroline Fosamil Acetate,Brand,False,1,12549725.04,4467,16.712,50.2889,45.0709,-10.38,28.15,1,CMS Outlier Flag 2024
+2_FLAGGED_OR_EUA_ANOMALIES,6,200,Nafcillin Sodium,Nafcillin Sodium,Generic,True,11,2741350.53,4085,8.2424,45.6708,21.331,-53.29,26.84,0,Multiple Routes (*)
+2_FLAGGED_OR_EUA_ANOMALIES,7,7,Dalvance,Dalbavancin HCl,Brand,False,1,17866531.93,3699,258.4671,514.2568,663.4804,29.02,26.58,1,CMS Outlier Flag 2024
+2_FLAGGED_OR_EUA_ANOMALIES,8,9,Zerbaxa,Ceftolozane/Tazobactam,Brand,False,1,18018165.93,5087,10.5167,20.1139,24.6479,22.54,23.73,1,CMS Outlier Flag 2024
+2_FLAGGED_OR_EUA_ANOMALIES,9,8,Avycaz,Ceftazidime/Avibactam,Brand,False,1,19533400.48,4263,29.9561,52.6987,64.775,22.92,21.26,1,CMS Outlier Flag 2024
+2_FLAGGED_OR_EUA_ANOMALIES,10,122,Naloxone HCl,Naloxone HCl,Generic,True,17,44580914.87,715410,14.3046,40.0187,30.8964,-22.8,21.23,0,Multiple Routes (*)
+2_FLAGGED_OR_EUA_ANOMALIES,11,22,Sps,Sodium Polystyrene Sulfon/Sorb,Brand,True,1,13649518.54,100224,0.2247,0.3863,0.4064,5.2,15.96,0,Multiple Routes (*)
+2_FLAGGED_OR_EUA_ANOMALIES,12,5,Mesalamine,Mesalamine W/Cleansing Wipes,Generic,False,1,1439990.54,1964,59.3844,74.1672,103.7158,39.84,14.96,1,CMS Outlier Flag 2024
+2_FLAGGED_OR_EUA_ANOMALIES,13,149,Nicardipine HCl,Nicardipine HCl,Generic,True,4,2520912.02,4030,2.5188,6.0966,4.3731,-28.27,14.79,0,Multiple Routes (*)
+2_FLAGGED_OR_EUA_ANOMALIES,14,164,Imipenem-Cilastatin Sodium,Imipenem/Cilastatin Sodium,Generic,False,5,4276665.39,10761,2.2027,5.4176,3.6888,-31.91,13.76,1,CMS Outlier Flag 2024
+2_FLAGGED_OR_EUA_ANOMALIES,15,13,Cefazolin Sodium,Cefazolin Sodium,Generic,True,13,4371640.41,82069,1.257,1.8369,2.0712,12.76,13.3,1,CMS Outlier Flag 2024 + Multiple Routes (*)

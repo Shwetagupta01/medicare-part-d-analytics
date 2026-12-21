@@ -1,0 +1,45 @@
+{
+  "name": "Medicare Part D Executive Consulting Theme",
+  "dataColors": [
+    "#0F2942",
+    "#D95F02",
+    "#0D9488",
+    "#2563EB",
+    "#7C3AED",
+    "#DC2626",
+    "#475569",
+    "#059669"
+  ],
+  "background": "#F8FAFC",
+  "foreground": "#0F172A",
+  "tableAccent": "#0F2942",
+  "good": "#0D9488",
+  "neutral": "#D95F02",
+  "bad": "#DC2626",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "title": [
+          {
+            "fontFamily": "Segoe UI Semibold",
+            "fontSize": 12,
+            "color": { "solid": { "color": "#0F2942" } }
+          }
+        ],
+        "background": [
+          {
+            "color": { "solid": { "color": "#FFFFFF" } },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": { "solid": { "color": "#E2E8F0" } },
+            "radius": 6
+          }
+        ]
+      }
+    }
+  }
+}

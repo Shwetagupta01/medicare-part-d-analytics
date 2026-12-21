@@ -1,0 +1,12 @@
+competition_tier,brand_generic_proxy,drug_count_2024,total_claims_2024,share_of_2024_claims_pct,total_spending_2024_usd,share_of_2024_spend_pct,weighted_avg_cost_per_claim_usd,median_drug_cost_per_claim_usd,median_cost_per_dosage_unit_usd
+1. Single-Source (1 Mftr),Brand,2067,194134584.0,11.34,240356390020.81,83.26,1238.09,939.84,26.1757
+1. Single-Source (1 Mftr),Generic,194,5473209.0,0.32,1420449564.01,0.49,259.53,202.83,5.2779
+1. Single-Source (1 Mftr),Medical Device / Supply,201,7238690.0,0.42,826404115.05,0.29,114.16,38.81,0.3374
+2. Limited Competition (2-3 Mftrs),Brand,171,11315348.0,0.66,10708216420.31,3.71,946.34,455.91,11.0077
+2. Limited Competition (2-3 Mftrs),Generic,242,12444549.0,0.73,1556974702.37,0.54,125.11,145.65,3.9781
+2. Limited Competition (2-3 Mftrs),Medical Device / Supply,19,1148488.0,0.07,87157828.05,0.03,75.89,47.33,0.3674
+3. Moderate Competition (4-9 Mftrs),Generic,407,157766222.0,9.22,7463178320.82,2.59,47.31,78.85,1.236
+3. Moderate Competition (4-9 Mftrs),Medical Device / Supply,2,39591.0,0.0,2864992.04,0.0,72.36,41.46,0.3793
+3. Moderate Competition (4-9 Mftrs),Brand,1,143.0,0.0,23892.43,0.0,167.08,167.08,43.1732
+4. Commodity Multi-Source (10+ Mftrs),Generic,315,1320626611.0,77.15,26199907174.23,9.08,19.84,28.89,0.5216
+4. Commodity Multi-Source (10+ Mftrs),Medical Device / Supply,6,1469580.0,0.09,46275028.28,0.02,31.49,35.24,0.269

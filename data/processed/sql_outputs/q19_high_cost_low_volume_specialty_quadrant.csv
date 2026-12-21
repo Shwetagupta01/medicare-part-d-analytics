@@ -1,0 +1,30 @@
+row_type,quadrant,brand_name,generic_name,atc_level_2_label,drug_count,prescriber_count,total_claims,total_30day_fills,total_drug_cost_usd,pct_of_major_spend,avg_or_median_cost_per_30d_fill_usd
+QUADRANT_SUMMARY,1. High Cost-per-Fill / Low Volume (Ultra-Specialty),,,,403,,8526423.0,9617421.2,52237789750.8,24.9,8031.01
+QUADRANT_SUMMARY,2. High Cost-per-Fill / High Volume (Blockbuster),,,,69,,81384901.0,124896914.0,104536935874.16,49.83,777.23
+QUADRANT_SUMMARY,4. Lower Cost-per-Fill / Lower Volume (Niche),,,,69,,4021452.0,5247044.7,1361170215.6,0.65,259.59
+QUADRANT_SUMMARY,3. Low Cost-per-Fill / High Volume (Workhorse),,,,403,,1269330425.0,2388301303.7,51646894639.54,24.62,29.92
+TOP_ULTRA_SPECIALTY,1. High Cost-per-Fill / Low Volume (Ultra-Specialty),Revcovi,Elapegademase-Lvlr,IMMUNOSTIMULANTS,,5,69.0,69.0,25778037.48,0.012,373594.75
+TOP_ULTRA_SPECIALTY,1. High Cost-per-Fill / Low Volume (Ultra-Specialty),Myalept,Metreleptin,OTHER ALIMENTARY TRACT AND METABOLISM PRODUCTS,,6,70.0,70.9,12084063.75,0.006,170438.13
+TOP_ULTRA_SPECIALTY,1. High Cost-per-Fill / Low Volume (Ultra-Specialty),Berinert,C1 Esterase Inhibitor,OTHER HEMATOLOGICAL AGENTS,,10,182.0,182.4,20201165.4,0.01,110752.0
+TOP_ULTRA_SPECIALTY,1. High Cost-per-Fill / Low Volume (Ultra-Specialty),Ruconest,"C1 Esterase Inhibitor, Recomb",IMMUNOSUPPRESSANTS,,14,241.0,241.4,26302928.75,0.013,108959.94
+TOP_ULTRA_SPECIALTY,1. High Cost-per-Fill / Low Volume (Ultra-Specialty),Vimizim,Elosulfase Alfa,OTHER ALIMENTARY TRACT AND METABOLISM PRODUCTS,,10,139.0,139.0,14071865.34,0.007,101236.44
+TOP_ULTRA_SPECIALTY,1. High Cost-per-Fill / Low Volume (Ultra-Specialty),Cinryze,C1 Esterase Inhibitor,OTHER HEMATOLOGICAL AGENTS,,20,252.0,252.0,25274551.43,0.012,100295.84
+TOP_ULTRA_SPECIALTY,1. High Cost-per-Fill / Low Volume (Ultra-Specialty),Strensiq,Asfotase Alfa,OTHER ALIMENTARY TRACT AND METABOLISM PRODUCTS,,93,2135.0,2143.7,210539310.28,0.1,98213.05
+TOP_ULTRA_SPECIALTY,1. High Cost-per-Fill / Low Volume (Ultra-Specialty),Ravicti,Glycerol Phenylbutyrate,OTHER ALIMENTARY TRACT AND METABOLISM PRODUCTS,,31,601.0,610.6,56919977.27,0.027,93219.75
+TOP_ULTRA_SPECIALTY,1. High Cost-per-Fill / Low Volume (Ultra-Specialty),Firazyr,Icatibant Acetate,OTHER HEMATOLOGICAL AGENTS,,16,365.0,365.0,29442540.61,0.014,80664.49
+TOP_ULTRA_SPECIALTY,1. High Cost-per-Fill / Low Volume (Ultra-Specialty),Kalbitor,Ecallantide,OTHER HEMATOLOGICAL AGENTS,,11,289.0,289.0,21041865.89,0.01,72809.22
+TOP_ULTRA_SPECIALTY,1. High Cost-per-Fill / Low Volume (Ultra-Specialty),Procysbi,Cysteamine Bitartrate,OTHER ALIMENTARY TRACT AND METABOLISM PRODUCTS,,19,309.0,313.0,22104611.9,0.011,70621.76
+TOP_ULTRA_SPECIALTY,1. High Cost-per-Fill / Low Volume (Ultra-Specialty),Acthar,Corticotropin,PITUITARY AND HYPOTHALAMIC HORMONES AND ANALOGUES,,186,3189.0,3373.1,216422772.13,0.103,64161.39
+TOP_ULTRA_SPECIALTY,1. High Cost-per-Fill / Low Volume (Ultra-Specialty),Actimmune,"Interferon Gamma-1b,recomb.",IMMUNOSTIMULANTS,,19,301.0,301.0,18861442.9,0.009,62662.6
+TOP_ULTRA_SPECIALTY,1. High Cost-per-Fill / Low Volume (Ultra-Specialty),Exondys-51,Eteplirsen,OTHER DRUGS FOR DISORDERS OF THE MUSCULO-SKELETAL SYSTEM,,14,356.0,356.0,22134876.79,0.011,62176.62
+TOP_ULTRA_SPECIALTY,1. High Cost-per-Fill / Low Volume (Ultra-Specialty),Amondys-45,Casimersen,OTHER DRUGS FOR DISORDERS OF THE MUSCULO-SKELETAL SYSTEM,,5,174.0,174.0,10652311.75,0.005,61220.18
+TOP_ULTRA_SPECIALTY,1. High Cost-per-Fill / Low Volume (Ultra-Specialty),Lumizyme,Alglucosidase Alfa,OTHER ALIMENTARY TRACT AND METABOLISM PRODUCTS,,14,272.0,272.0,16475820.22,0.008,60572.87
+TOP_ULTRA_SPECIALTY,1. High Cost-per-Fill / Low Volume (Ultra-Specialty),Nexviazyme,Avalglucosidase Alfa-Ngpt,OTHER ALIMENTARY TRACT AND METABOLISM PRODUCTS,,16,278.0,278.0,15722239.97,0.007,56554.82
+TOP_ULTRA_SPECIALTY,1. High Cost-per-Fill / Low Volume (Ultra-Specialty),Tepezza,Teprotumumab-Trbw,IMMUNOSUPPRESSANTS,,54,898.0,898.4,49270886.35,0.023,54842.93
+TOP_ULTRA_SPECIALTY,1. High Cost-per-Fill / Low Volume (Ultra-Specialty),Cortrophin,Corticotropin,PITUITARY AND HYPOTHALAMIC HORMONES AND ANALOGUES,,22,437.0,475.5,25838895.76,0.012,54340.47
+TOP_ULTRA_SPECIALTY,1. High Cost-per-Fill / Low Volume (Ultra-Specialty),Gattex,Teduglutide,OTHER ALIMENTARY TRACT AND METABOLISM PRODUCTS,,229,4282.0,4433.4,213126891.59,0.102,48073.01
+TOP_ULTRA_SPECIALTY,1. High Cost-per-Fill / Low Volume (Ultra-Specialty),Chenodal,Chenodiol,BILE AND LIVER THERAPY,,18,243.0,243.0,10989228.83,0.005,45223.16
+TOP_ULTRA_SPECIALTY,1. High Cost-per-Fill / Low Volume (Ultra-Specialty),Takhzyro,Lanadelumab-Flyo,OTHER HEMATOLOGICAL AGENTS,,166,3012.0,3042.7,137333653.4,0.065,45135.46
+TOP_ULTRA_SPECIALTY,1. High Cost-per-Fill / Low Volume (Ultra-Specialty),Krystexxa,Pegloticase,ANTIGOUT PREPARATIONS,,122,2794.0,2795.8,124164829.0,0.059,44411.2
+TOP_ULTRA_SPECIALTY,1. High Cost-per-Fill / Low Volume (Ultra-Specialty),Firdapse,Amifampridine Phosphate,OTHER NERVOUS SYSTEM DRUGS,,147,2490.0,2518.5,111214562.41,0.053,44159.05
+TOP_ULTRA_SPECIALTY,1. High Cost-per-Fill / Low Volume (Ultra-Specialty),Mavenclad,Cladribine,ANTINEOPLASTIC AGENTS,,28,496.0,848.4,36686580.91,0.017,43242.08

@@ -1,0 +1,100 @@
+// ============================================================================
+// Power BI Desktop Copy-Paste DAX Measures Library
+// Project: US Medicare Part D Prescribing & Drug Spend Analytics (2020-2024)
+// Instructions:
+//   1. Create table `dim_year` via Modeling -> New Table (block below).
+//   2. Create empty table `_Measures` via Home -> Enter Data.
+//   3. Add each measure below to `_Measures`, then hide Column1.
+// ============================================================================
+
+// --- Step A: Calendar Year Dimension (Modeling -> New Table) ---
+dim_year =
+SELECTCOLUMNS(
+    GENERATESERIES(2020, 2024, 1),
+    "Year", [Value],
+    "Year Label", FORMAT([Value], "0")
+)
+
+// --- Step B: 2023 Provider-and-Drug Measures (fact_2023_drug_summary) ---
+Total Spend 2023 =
+SUM(fact_2023_drug_summary[total_drug_cost])
+
+Total Claims 2023 =
+SUM(fact_2023_drug_summary[total_claims])
+
+Total 30Day Fills 2023 =
+SUM(fact_2023_drug_summary[total_30day_fills])
+
+Avg Cost per 30Day Fill 2023 =
+DIVIDE([Total Spend 2023], [Total 30Day Fills 2023], BLANK())
+
+Avg Cost per Claim 2023 =
+DIVIDE([Total Spend 2023], [Total Claims 2023], BLANK())
+
+Brand Spend Share % 2023 =
+VAR BrandSpend =
+    CALCULATE(
+        [Total Spend 2023],
+        fact_2023_drug_summary[brand_generic_proxy] = "Brand"
+    )
+RETURN
+DIVIDE(BrandSpend, [Total Spend 2023], BLANK())
+
+Generic Claims Share % 2023 =
+VAR GenericClaims =
+    CALCULATE(
+        [Total Claims 2023],
+        fact_2023_drug_summary[brand_generic_proxy] = "Generic"
+    )
+RETURN
+DIVIDE(GenericClaims, [Total Claims 2023], BLANK())
+
+// --- Step C: 2020-2024 Longitudinal Measures (Double-Count Protected!) ---
+Gross Spend 2020_2024 (Overall) =
+CALCULATE(
+    SUM(fact_drug_spending_2020_2024[total_spending_usd]),
+    fact_drug_spending_2020_2024[is_overall] = TRUE()
+)
+
+Total Claims 2020_2024 (Overall) =
+CALCULATE(
+    SUM(fact_drug_spending_2020_2024[total_claims]),
+    fact_drug_spending_2020_2024[is_overall] = TRUE()
+)
+
+YoY Spend Growth % (Overall) =
+VAR CurrYear = MAX(dim_year[Year])
+VAR CurrSpend = [Gross Spend 2020_2024 (Overall)]
+VAR PrevSpend =
+    CALCULATE(
+        [Gross Spend 2020_2024 (Overall)],
+        REMOVEFILTERS(dim_year),
+        dim_year[Year] = CurrYear - 1
+    )
+RETURN
+IF(
+    NOT ISBLANK(PrevSpend) && PrevSpend > 0,
+    DIVIDE(CurrSpend - PrevSpend, PrevSpend),
+    BLANK()
+)
+
+Manufacturer Spend (Non-Overall) =
+CALCULATE(
+    SUM(fact_drug_spending_2020_2024[total_spending_usd]),
+    fact_drug_spending_2020_2024[is_overall] = FALSE()
+)
+
+// --- Step D: State Per-Capita Measure (50 States + DC only) ---
+State Spend Per Resident 2023 =
+VAR StateSpend =
+    CALCULATE(
+        SUM(fact_2023_state_kpi[total_drug_cost]),
+        dim_state[is_50_states_plus_dc] = TRUE()
+    )
+VAR StatePop =
+    CALCULATE(
+        SUM(dim_state[population_2023]),
+        dim_state[is_50_states_plus_dc] = TRUE()
+    )
+RETURN
+DIVIDE(StateSpend, StatePop, BLANK())

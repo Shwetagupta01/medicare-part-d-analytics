@@ -1,0 +1,100 @@
+========================================================================================
+MEDICARE PART D ANALYTICS - DAY 2 WAREHOUSE BUILD & RECONCILIATION LOG
+========================================================================================
+
+1. 2023 PRESCRIBERS CLEANED VIEW (v_prescribers_2023_clean)
+   - Total rows:                     26,794,878
+   - Distinct Prescribers (NPI):     1,104,162
+   - Distinct Specialties (cleaned): 174 (2 raw NULL rows coalesced to 'Unspecified / Missing Specialty')
+   - Distinct States/Territories:    62
+   - Distinct Brand Names:           3,027
+   - Distinct Generic Names:         1,779
+   - Total Drug Cost (2023):         $212,689,454,816.12 (exact DECIMAL(18,2))
+   - Total Claims (2023):            1,393,568,104
+   - Total 30-Day Fills (2023):      2,571,011,753.20
+   - Total Days Supply (2023):       72,353,654,237
+
+2. CMS PRIVACY SUPPRESSION & NULL INTEGRITY CHECKS
+   - Minimum Claims per Row:         11 (<11 claims rows = 0)
+   - 2023 Suppressed Bene Rows:      14,757,509 (55.08% NULL preserved; 0-replacement count = 0)
+   - 2020-2024 Suppressed Bene Rows: 2,000 preserved as NULL (0-replacement count = 0)
+   - IMPORTANT CAVEAT (reported_bene_sum_partial):
+     * 'reported_bene_sum_partial' in fact_2023_drug_summary and fact_2023_top_prescribers
+       sums ONLY unsuppressed rows (>=11 beneficiaries). Suppressed rows remain NULL (never
+       imputed as 0). Because CMS reports beneficiary counts at the NPI-drug grain, summing
+       across prescribers does NOT deduplicate patients who saw multiple prescribers.
+
+3. 3-WAY PRODUCT CLASSIFICATION (SALT/FORMULATION NORMALIZED + MEDICAL DEVICE/SUPPLY)
+   - Brand                     | pairs=1,887 | rows= 3,835,784 | claims=  152,778,027 (10.96%) | spend=$179,195,301,702.72 (84.25%)
+   - Generic                   | pairs=1,072 | rows=22,755,432 | claims=1,235,944,203 (88.69%) | spend=$33,008,152,613.00 (15.52%)
+   - Medical Device / Supply   | pairs=  185 | rows=   203,662 | claims=    4,845,874 ( 0.35%) | spend=$  486,000,500.40 ( 0.23%)
+   - 2024 is_overall=TRUE rows with manufacturer_count >= 4 still tagged 'Brand': 1
+     * Maxitrol (Neomycin/Polymyxin B/Dexametha), mftr=4, 2024 spend=$23,892.43 [genuine multi-labeler brand]
+
+4. WHO ATC ENRICHMENT & CLINICAL OVERRIDE COVERAGE
+   - dim_drug_atc rows:              2,064 (duplicates removed from hf_drug_atc: 0)
+   - Clinical Generic ATC Overrides: 81 molecules corrected
+   - Clinical Brand+Route Overrides: 26 brand-route pairs disambiguated (e.g., Jakafi->L01EJ vs Opzelura->D11AH; Restasis/Cequa/Vevye/Verkazia->S01XA vs systemic Cyclosporine->L04AD)
+   - 2023 Generics matched to ATC:   1,648 / 1,779 (92.64%)
+   - 2023 Brand/Generic pairs match: 2,753 / 3,144 (87.56%)
+   - 2023 Row coverage:              26,553,768 / 26,794,878 (99.10%)
+   - 2023 Claims coverage:           1,387,829,525 / 1,393,568,104 (99.59%)
+   - 2023 Spend coverage (all):      $212,085,465,243.60 / $212,689,454,816.12 (99.72%)
+   - 2023 Spend coverage (non-dev):  $212,085,465,243.60 / $212,203,454,315.72 (99.94%) | Devices separated: $486,000,500.40 (185 pairs)
+   - 2024 Spending Overall matched:  2,951 / 3,625 drugs ($285,898,871,223.75 / $288,667,842,058.40 = 99.04% all; Devices=$962,701,963.42)
+
+5. STATE VS TERRITORY / MILITARY / FOREIGN BREAKDOWN & DENOMINATOR CAVEAT (2023)
+   - 50 US States + DC                    | codes=51 (pop=51) | rows=26,443,399 | NPIs=1,094,581 | claims=1,365,147,861 | spend=$210,167,222,380.96
+   - US Territories & Freely Associated   | codes= 6 (pop= 1) | rows=   348,443 | NPIs=    9,292 | claims=   28,291,484 | spend=$2,505,174,886.24
+   - Foreign / Unknown (ZZ/XX)            | codes= 2 (pop= 0) | rows=     1,664 | NPIs=      118 | claims=       74,319 | spend=$    8,825,047.31
+   - Military (AA/AE/AP)                  | codes= 3 (pop= 0) | rows=     1,372 | NPIs=      171 | claims=       54,440 | spend=$    8,232,501.61
+   - DENOMINATOR NOTE (State Per-Capita Spend & Claims):
+     * State per-capita metrics (spend_per_capita_2023, claims_per_capita_2023,
+       prescribers_per_100k_pop) divide Part D totals by total US Census 2023 resident
+       population (hf_state_population.parquet), NOT state-level Medicare Part D enrollee
+       counts (which are not included in the raw dataset). States with older age profiles
+       and higher Medicare enrollment share (e.g., WV, FL, ME, PA) appear higher per total
+       resident capita even at comparable spend per Part D beneficiary.
+
+6. OFFICIAL 2020-2024 CMS DRUG SPENDING (is_overall = TRUE ONLY - NO DOUBLE-COUNTING)
+   - 2020: drugs=2,887 | claims=1,454,422,165 | spend=$194,092,038,339.14 | suppressed_bene_rows=  59
+   - 2021: drugs=3,054 | claims=1,483,268,229 | spend=$213,513,349,360.93 | suppressed_bene_rows=  74
+   - 2022: drugs=3,221 | claims=1,539,211,134 | spend=$239,779,215,689.48 | suppressed_bene_rows=  95
+   - 2023: drugs=3,405 | claims=1,616,688,565 | spend=$275,808,918,752.70 | suppressed_bene_rows= 117
+   - 2024: drugs=3,625 | claims=1,711,657,015 | spend=$288,667,842,058.40 | suppressed_bene_rows= 199
+
+7. 2023 PROVIDER-AND-DRUG VS OFFICIAL DRUG SUMMARY RECONCILIATION
+   - Provider-and-Drug 2023 Spend:   $212,689,454,816.12 vs Official 2023 Overall: $275,808,918,752.70 (77.11%)
+   - Provider-and-Drug 2023 Claims:  1,393,568,104 vs Official 2023 Overall: 1,616,688,565 (86.20%)
+   - Attribution: Gap reflects CMS omission of provider-drug pairs with <11 claims.
+   - DECIMAL(18,2) cross-sums verified exact ($0.00 drift) across DuckDB fact tables.
+
+8. EXPORTED POWER BI STAR SCHEMA CSVs (DECIMAL(18,2) VERIFIED $0.00 DRIFT)
+   - dim_drug_atc.csv                    | rows=   2,064 |   0.66 MB | D:\Healthcare data analyst projects\Project 1\medicare-part-d-analytics\data\processed\powerbi_star_schema\dim_drug_atc.csv
+   - dim_state.csv                       | rows=      62 |   0.01 MB | D:\Healthcare data analyst projects\Project 1\medicare-part-d-analytics\data\processed\powerbi_star_schema\dim_state.csv
+   - fact_drug_spending_2020_2024.csv    | rows=  61,405 |  14.05 MB | D:\Healthcare data analyst projects\Project 1\medicare-part-d-analytics\data\processed\powerbi_star_schema\fact_drug_spending_2020_2024.csv
+   - fact_2023_drug_summary.csv          | rows=   3,144 |   1.40 MB | D:\Healthcare data analyst projects\Project 1\medicare-part-d-analytics\data\processed\powerbi_star_schema\fact_2023_drug_summary.csv
+   - fact_2023_state_kpi.csv             | rows=      62 |   0.02 MB | D:\Healthcare data analyst projects\Project 1\medicare-part-d-analytics\data\processed\powerbi_star_schema\fact_2023_state_kpi.csv
+   - fact_2023_specialty_kpi.csv         | rows=     174 |   0.03 MB | D:\Healthcare data analyst projects\Project 1\medicare-part-d-analytics\data\processed\powerbi_star_schema\fact_2023_specialty_kpi.csv
+   - fact_2023_specialty_drug_top.csv    | rows=     668 |   0.14 MB | D:\Healthcare data analyst projects\Project 1\medicare-part-d-analytics\data\processed\powerbi_star_schema\fact_2023_specialty_drug_top.csv
+   - fact_2023_top_prescribers.csv       | rows=  18,459 |   4.24 MB | D:\Healthcare data analyst projects\Project 1\medicare-part-d-analytics\data\processed\powerbi_star_schema\fact_2023_top_prescribers.csv
+
+9. SQLITE SUMMARY DB TABLES (medicare_part_d_summary.db, VERIFIED $0.00 DRIFT)
+   - dim_drug_atc                        | rows=   2,064
+   - dim_state                           | rows=      62
+   - dim_brand_generic_map               | rows=   3,706
+   - ref_atc_generic_overrides           | rows=      81
+   - ref_atc_brand_route_overrides       | rows=      26
+   - fact_drug_spending_2020_2024        | rows=  61,405
+   - drug_spending_wide_2020_2024        | rows=  14,536
+   - fact_2023_drug_summary              | rows=   3,144
+   - fact_2023_state_kpi                 | rows=      62
+   - fact_2023_specialty_kpi             | rows=     174
+   - fact_2023_specialty_drug_top        | rows=     668
+   - fact_2023_specialty_drug_all        | rows=  62,805
+   - fact_2023_top_prescribers           | rows=  18,459
+   - dq_reconciliation_audit             | rows=      17
+
+DuckDB Warehouse: D:\Healthcare data analyst projects\Project 1\medicare-part-d-analytics\data\processed\medicare_part_d_warehouse.duckdb (13.01 MB)
+SQLite Summary:   D:\Healthcare data analyst projects\Project 1\medicare-part-d-analytics\data\processed\medicare_part_d_summary.db (41.77 MB)
+Total Build Time: 114.33s

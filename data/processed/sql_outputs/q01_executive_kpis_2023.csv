@@ -1,0 +1,2 @@
+data_year,total_provider_drug_rows,distinct_prescribers,distinct_states_territories,distinct_specialties_incl_unspec,distinct_brand_names,distinct_generic_molecules,total_claims,total_30day_fills,total_days_supply,total_drug_cost_usd,avg_cost_per_claim_usd,avg_cost_per_30day_fill_usd,avg_days_supply_per_claim,suppressed_beneficiary_rows,suppressed_beneficiary_row_pct,min_claims_per_row_cms_rule
+2023,26794878,1104162,62,174,3027,1779,1393568104.0,2571011753.2,72353654237.0,212689454816.12,152.62,82.73,51.92,14757509.0,55.08,11

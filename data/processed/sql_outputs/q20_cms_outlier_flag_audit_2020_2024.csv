@@ -1,0 +1,21 @@
+section,year_or_drug,generic_name,manufacturer_count,multiple_routes,total_overall_drugs,outlier_flagged_drugs,outlier_null_drugs,outlier_drug_pct,outlier_spend_usd,outlier_spend_pct,multiple_routes_spend_usd,outlier_avg_cost_per_claim_usd
+1_YEARLY_SUMMARY,2020,,,,2887,197.0,3.0,6.82,1202115217.86,0.62,10373248002.61,439.28
+1_YEARLY_SUMMARY,2021,,,,3054,219.0,3.0,7.17,1703882645.71,0.8,11179768434.72,451.89
+1_YEARLY_SUMMARY,2022,,,,3221,253.0,8.0,7.85,1559276900.48,0.65,12377869164.17,345.31
+1_YEARLY_SUMMARY,2023,,,,3405,282.0,5.0,8.28,1818356499.34,0.66,13432014094.24,230.43
+1_YEARLY_SUMMARY,2024,,,,3625,395.0,18.0,10.9,2465741723.46,0.85,12887887539.27,343.67
+2_TOP_2024_OUTLIER_DRUG,Forteo,Teriparatide,1,False,1,1.0,0.0,,266352817.64,0.0923,,3937.04
+2_TOP_2024_OUTLIER_DRUG,Lurasidone HCl,Lurasidone HCl,15,False,1,1.0,0.0,,182653569.89,0.0633,,220.15
+2_TOP_2024_OUTLIER_DRUG,Imatinib Mesylate,Imatinib Mesylate,13,False,1,1.0,0.0,,156909422.99,0.0544,,1270.9
+2_TOP_2024_OUTLIER_DRUG,Tepezza,Teprotumumab-Trbw,1,False,1,1.0,0.0,,151911672.35,0.0526,,56097.37
+2_TOP_2024_OUTLIER_DRUG,Pirfenidone,Pirfenidone,9,False,1,1.0,0.0,,127631126.48,0.0442,,2218.82
+2_TOP_2024_OUTLIER_DRUG,Daptomycin,Daptomycin,21,False,1,1.0,0.0,,120655232.75,0.0418,,790.29
+2_TOP_2024_OUTLIER_DRUG,Paxlovid,Nirmatrelvir/Ritonavir,1,False,1,1.0,0.0,,87656681.98,0.0304,,51.67
+2_TOP_2024_OUTLIER_DRUG,Metformin ER Gastric,Metformin HCl,10,False,1,1.0,0.0,,85924206.24,0.0298,,1035.22
+2_TOP_2024_OUTLIER_DRUG,Teriflunomide,Teriflunomide,12,False,1,1.0,0.0,,85170838.17,0.0295,,1466.04
+2_TOP_2024_OUTLIER_DRUG,Cinacalcet HCl,Cinacalcet HCl,12,False,1,1.0,0.0,,84744876.82,0.0294,,294.39
+2_TOP_2024_OUTLIER_DRUG,Tadalafil,Tadalafil,25,False,1,1.0,0.0,,80899020.05,0.028,,221.31
+2_TOP_2024_OUTLIER_DRUG,Glatiramer Acetate,Glatiramer Acetate,1,False,1,1.0,0.0,,79217866.14,0.0274,,2227.54
+2_TOP_2024_OUTLIER_DRUG,Paliperidone ER,Paliperidone,12,False,1,1.0,0.0,,78251695.77,0.0271,,199.26
+2_TOP_2024_OUTLIER_DRUG,Glatopa,Glatiramer Acetate,1,False,1,1.0,0.0,,75177782.94,0.026,,2445.68
+2_TOP_2024_OUTLIER_DRUG,Dimethyl Fumarate,Dimethyl Fumarate,12,False,1,1.0,0.0,,67173149.54,0.0233,,1141.99
