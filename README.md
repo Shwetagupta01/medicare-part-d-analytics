@@ -183,5 +183,4 @@ python scripts/05_generate_presentation_and_pbi_assets.py
 * Published Author (*STM Journals*)  
 * Certified in Good Clinical Practice (NIDA CTN) & Advanced MS Excel  
 
-📫 **LinkedIn:** [linkedin.com/in/shweta-gupta](https://linkedin.com/in/shweta-gupta)  
-📧 **Email:** [gupta0111@gmail.com](mailto:gupta0111@gmail.com)
+📫 **LinkedIn:** [linkedin.com/in/shweta-gupta](https://linkedin.com/in/shweta-gupta) 
