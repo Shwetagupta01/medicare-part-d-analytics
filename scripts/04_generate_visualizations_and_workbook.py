@@ -262,7 +262,7 @@ def build_chart_01(q04: pd.DataFrame, q06: pd.DataFrame) -> Path:
     ax_spend.invert_yaxis()
     ax_spend.set_xlim(0, spend_b.max() * 1.56)
     ax_spend.xaxis.set_major_formatter(mticker.FuncFormatter(lambda x, _: f"${x:.0f}B"))
-    ax_spend.set_title(f"B. Top 10 Gross Spend Leaders — All Branded ({top10_spend['pct_of_2023_spend'].sum():.1f}% of Total Spend)", loc="left", pad=8, color=NAVY)
+    ax_spend.set_title(f"B. Top 10 Gross Spend Leaders: All Branded ({top10_spend['pct_of_2023_spend'].sum():.1f}% of Total Spend)", loc="left", pad=8, color=NAVY)
     style_clean_axes(ax_spend, "x")
 
     # Right-Bottom: Top 10 Volume Workhorses
@@ -277,7 +277,7 @@ def build_chart_01(q04: pd.DataFrame, q06: pd.DataFrame) -> Path:
     ax_vol.invert_yaxis()
     ax_vol.set_xlim(0, claims_m.max() * 1.58)
     ax_vol.xaxis.set_major_formatter(mticker.FuncFormatter(lambda x, _: f"{x:.0f}M"))
-    ax_vol.set_title(f"C. Top 10 Prescription Volume Workhorses — All Generic ({top10_vol['pct_of_2023_claims'].sum():.1f}% of Claims)", loc="left", pad=8, color=NAVY)
+    ax_vol.set_title(f"C. Top 10 Prescription Volume Workhorses: All Generic ({top10_vol['pct_of_2023_claims'].sum():.1f}% of Claims)", loc="left", pad=8, color=NAVY)
     style_clean_axes(ax_vol, "x")
 
     fig.suptitle(
@@ -1173,9 +1173,9 @@ def build_excel_workbook(data: dict[str, pd.DataFrame]) -> Path:
         ws_exec.cell(row=r, column=6, value=float(row["total_spending_usd"]))
         ws_exec.cell(row=r, column=7, value=f"=F{r}/D{r}")
         if idx == 0:
-            ws_exec.cell(row=r, column=8, value="—")
-            ws_exec.cell(row=r, column=9, value="—")
-            ws_exec.cell(row=r, column=10, value="—")
+            ws_exec.cell(row=r, column=8, value=" - ")
+            ws_exec.cell(row=r, column=9, value=" - ")
+            ws_exec.cell(row=r, column=10, value=" - ")
         else:
             ws_exec.cell(row=r, column=8, value=f"=F{r}-F{r-1}")
             ws_exec.cell(row=r, column=9, value=f"=(F{r}-F{r-1})/F{r-1}")
@@ -1260,11 +1260,11 @@ def build_excel_workbook(data: dict[str, pd.DataFrame]) -> Path:
         ws_exec.cell(row=r, column=4, value=f"=C{r}/B{r}")
         ws_exec.cell(row=r, column=5, value=float(tr["total_claims"]))
         ws_exec.cell(row=r, column=6, value=float(tr["total_drug_cost_usd"]))
-        ws_exec.cell(row=r, column=7, value="—")
-        ws_exec.cell(row=r, column=8, value="—")
+        ws_exec.cell(row=r, column=7, value=" - ")
+        ws_exec.cell(row=r, column=8, value=" - ")
         ws_exec.cell(row=r, column=9, value=f"=E{r}/$E${reconcile_row}")
         ws_exec.cell(row=r, column=10, value=f"=F{r}/$F${reconcile_row}")
-        ws_exec.cell(row=r, column=11, value="—")
+        ws_exec.cell(row=r, column=11, value=" - ")
         apply_row_style(
             ws_exec,
             r,
@@ -1281,8 +1281,8 @@ def build_excel_workbook(data: dict[str, pd.DataFrame]) -> Path:
     ws_exec.cell(row=r, column=4, value=f"=C{r}/B{r}")
     ws_exec.cell(row=r, column=5, value=f"=SUM(E{tier_start}:E{tier_end})")
     ws_exec.cell(row=r, column=6, value=f"=SUM(F{tier_start}:F{tier_end})")
-    ws_exec.cell(row=r, column=7, value="—")
-    ws_exec.cell(row=r, column=8, value="—")
+    ws_exec.cell(row=r, column=7, value=" - ")
+    ws_exec.cell(row=r, column=8, value=" - ")
     ws_exec.cell(row=r, column=9, value=f"=SUM(I{tier_start}:I{tier_end})")
     ws_exec.cell(row=r, column=10, value=f"=SUM(J{tier_start}:J{tier_end})")
     ws_exec.cell(row=r, column=11, value="$0.00 Drift")
@@ -1361,7 +1361,7 @@ def build_excel_workbook(data: dict[str, pd.DataFrame]) -> Path:
         ("1. NO DOUBLE-COUNTING (is_overall = TRUE):", "CMS 2020–2024 Spending by Drug includes BOTH an 'Overall' row AND individual Manufacturer rows per drug. NEVER sum all rows together. Macro totals MUST filter is_overall = TRUE; manufacturer comparisons MUST filter is_overall = FALSE."),
         ("2. GROSS PRE-REBATE SPENDING:", "All CMS Part D dollar figures represent gross drug cost at point of sale (ingredient cost + dispensing fee + sales tax + vaccine admin fee), BEFORE confidential manufacturer rebates or DIR price concessions."),
         ("3. CENSUS DENOMINATOR FOR STATE PER-CAPITA:", "State per-capita figures divide Part D spend/claims by 2023 US Census total resident population (NOT state Medicare Part D enrollee counts, absent from CMS file). Older states appear higher per resident."),
-        ("4. CMS <11 PRIVACY SUPPRESSION & NULL INTEGRITY:", "Rows with <11 claims are omitted from 2023 Provider-and-Drug (explaining 77.11% spend / 86.20% claims coverage vs. Drug Summary). Rows with <11 beneficiaries have NULL beneficiary counts (55.08% of rows)—preserved strictly as NULL, never 0, and never summed across prescribers as unique patient counts."),
+        ("4. CMS <11 PRIVACY SUPPRESSION & NULL INTEGRITY:", "Rows with <11 claims are omitted from 2023 Provider-and-Drug (explaining 77.11% spend / 86.20% claims coverage vs. Drug Summary). Rows with <11 beneficiaries have NULL beneficiary counts (55.08% of rows) - preserved strictly as NULL, never 0, and never summed across prescribers as unique patient counts."),
         ("5. NDC LABELER CAVEAT (MANUFACTURER BENCHMARKS):", "CMS Mftr_Name records the NDC package labeler rather than ultimate M&A parent entity; divested, co-marketed, or unlisted labelers are excluded unless explicitly mapped."),
     ]
     for title_c, body_c in caveats:
@@ -1408,7 +1408,7 @@ def build_excel_workbook(data: dict[str, pd.DataFrame]) -> Path:
     c_bench_spd.number_format = FMT_USD
     c_bench_spd.font = FONT_BOLD
     ws_top.merge_cells(start_row=r, start_column=6, end_row=r, end_column=ncols_2)
-    ws_top.cell(row=r, column=6, value="Eliquis ranks #1 in Spend ($17.39B) and #13 in Claims (20.16M) — appearing in both Top 25 cohorts.").font = FONT_SUBTITLE
+    ws_top.cell(row=r, column=6, value="Eliquis ranks #1 in Spend ($17.39B) and #13 in Claims (20.16M): appearing in both Top 25 cohorts.").font = FONT_SUBTITLE
     ws_top.row_dimensions[r].height = 20
     bench_row = r
     r += 2
@@ -1470,8 +1470,8 @@ def build_excel_workbook(data: dict[str, pd.DataFrame]) -> Path:
             )
             r += 1
         sec_end = r - 1
-        ws_top.cell(row=r, column=1, value="—")
-        ws_top.cell(row=r, column=2, value="—")
+        ws_top.cell(row=r, column=1, value=" - ")
+        ws_top.cell(row=r, column=2, value=" - ")
         ws_top.cell(row=r, column=3, value="Section Subtotal")
         ws_top.cell(row=r, column=4, value=f"=COUNTA(D{sec_start}:D{sec_end}) & \" Drugs\"")
         ws_top.cell(row=r, column=10, value=f"=SUM(J{sec_start}:J{sec_end})")
@@ -1536,16 +1536,16 @@ def build_excel_workbook(data: dict[str, pd.DataFrame]) -> Path:
         s20 = None if pd.isna(row["spend_2020_usd"]) else float(row["spend_2020_usd"])
         s23 = None if pd.isna(row["spend_2023_usd"]) else float(row["spend_2023_usd"])
         s24 = float(row["spend_2024_usd"])
-        ws_mac.cell(row=r, column=7, value=s20 if s20 is not None else "—")
-        ws_mac.cell(row=r, column=8, value=s23 if s23 is not None else "—")
+        ws_mac.cell(row=r, column=7, value=s20 if s20 is not None else " - ")
+        ws_mac.cell(row=r, column=8, value=s23 if s23 is not None else " - ")
         ws_mac.cell(row=r, column=9, value=s24)
         ws_mac.cell(row=r, column=10, value=int(row["claims_2024"]))
         ws_mac.cell(row=r, column=11, value=f"=I{r}-IF(ISNUMBER(G{r}),G{r},0)")
         ws_mac.cell(row=r, column=12, value=f"=I{r}-IF(ISNUMBER(H{r}),H{r},0)")
-        ws_mac.cell(row=r, column=13, value=f"=IF(ISNUMBER(H{r}),(I{r}-H{r})/H{r},\"—\")")
+        ws_mac.cell(row=r, column=13, value=f"=IF(ISNUMBER(H{r}),(I{r}-H{r})/H{r},\" - \")")
         ws_mac.cell(row=r, column=14, value=f"=IF(AND(ISNUMBER(G{r}),G{r}>0),(I{r}/G{r})^(1/4)-1,\"New Post-'20\")")
         up_cagr = None if pd.isna(row["cms_unit_price_cagr_20_24_pct"]) else float(row["cms_unit_price_cagr_20_24_pct"]) / 100.0
-        ws_mac.cell(row=r, column=15, value=up_cagr if up_cagr is not None else "—")
+        ws_mac.cell(row=r, column=15, value=up_cagr if up_cagr is not None else " - ")
         apply_row_style(
             ws_mac,
             r,
@@ -1556,8 +1556,8 @@ def build_excel_workbook(data: dict[str, pd.DataFrame]) -> Path:
         )
         r += 1
     g_end = r - 1
-    ws_mac.cell(row=r, column=1, value="—")
-    ws_mac.cell(row=r, column=2, value="—")
+    ws_mac.cell(row=r, column=1, value=" - ")
+    ws_mac.cell(row=r, column=2, value=" - ")
     ws_mac.cell(row=r, column=3, value="Top 30 Growth Leaders Total")
     ws_mac.cell(row=r, column=7, value=f"=SUM(G{g_start}:G{g_end})")
     ws_mac.cell(row=r, column=8, value=f"=SUM(H{g_start}:H{g_end})")
@@ -1595,8 +1595,8 @@ def build_excel_workbook(data: dict[str, pd.DataFrame]) -> Path:
         "Exclusion / Anomaly Flag",
     ]
     for sec_key, sec_title, hdr_fill in [
-        ("1_CLEAN_UNIT_PRICE_LEADERS", "SECTION B: CLEAN UNIT-PRICE INFLATION LEADERS (TOP 25 — NO CMS OUTLIER FLAG, SINGLE ROUTE, NON-EUA)", FILL_SUBHDR),
-        ("2_FLAGGED_OR_EUA_ANOMALIES", "SECTION C: FLAGGED CMS OUTLIERS, MULTIPLE-ROUTE (*) & EUA TRANSITION ANOMALIES (TOP 15 — ISOLATED)", PatternFill("solid", fgColor="991B1B")),
+        ("1_CLEAN_UNIT_PRICE_LEADERS", "SECTION B: CLEAN UNIT-PRICE INFLATION LEADERS (TOP 25: NO CMS OUTLIER FLAG, SINGLE ROUTE, NON-EUA)", FILL_SUBHDR),
+        ("2_FLAGGED_OR_EUA_ANOMALIES", "SECTION C: FLAGGED CMS OUTLIERS, MULTIPLE-ROUTE (*) & EUA TRANSITION ANOMALIES (TOP 15: ISOLATED)", PatternFill("solid", fgColor="991B1B")),
     ]:
         r = write_section_header(ws_mac, r, sec_title, ncols_3)
         r = style_table_header(ws_mac, r, h3b, hdr_fill)
@@ -1614,8 +1614,8 @@ def build_excel_workbook(data: dict[str, pd.DataFrame]) -> Path:
             u20 = None if pd.isna(row["unit_cost_2020_usd"]) else float(row["unit_cost_2020_usd"])
             u23 = None if pd.isna(row["unit_cost_2023_usd"]) else float(row["unit_cost_2023_usd"])
             u24 = float(row["unit_cost_2024_usd"])
-            ws_mac.cell(row=r, column=10, value=u20 if u20 is not None else "—")
-            ws_mac.cell(row=r, column=11, value=u23 if u23 is not None else "—")
+            ws_mac.cell(row=r, column=10, value=u20 if u20 is not None else " - ")
+            ws_mac.cell(row=r, column=11, value=u23 if u23 is not None else " - ")
             ws_mac.cell(row=r, column=12, value=u24)
             ws_mac.cell(row=r, column=13, value=f"=(L{r}-K{r})/K{r}" if u23 is not None else float(row["unit_cost_yoy_chg_23_24_pct"]) / 100.0)
             ws_mac.cell(row=r, column=14, value=float(row["unit_cost_4yr_cagr_20_24_pct"]) / 100.0)
@@ -1695,7 +1695,7 @@ def build_excel_workbook(data: dict[str, pd.DataFrame]) -> Path:
     ws_atc.cell(row=r, column=1, value="ALL")
     ws_atc.cell(row=r, column=2, value="2023 Total (All ATC Classes + Device + Unmapped)")
     ws_atc.cell(row=r, column=3, value=f"=SUM(C{a1_start}:C{a1_end})")
-    ws_atc.cell(row=r, column=4, value="—")
+    ws_atc.cell(row=r, column=4, value=" - ")
     ws_atc.cell(row=r, column=5, value=f"=SUM(E{a1_start}:E{a1_end})")
     ws_atc.cell(row=r, column=6, value=f"=SUM(F{a1_start}:F{a1_end})")
     ws_atc.cell(row=r, column=7, value=f"=SUM(G{a1_start}:G{a1_end})")
@@ -1761,7 +1761,7 @@ def build_excel_workbook(data: dict[str, pd.DataFrame]) -> Path:
         )
         r += 1
     a2_end = r - 1
-    ws_atc.cell(row=r, column=1, value="—")
+    ws_atc.cell(row=r, column=1, value=" - ")
     ws_atc.cell(row=r, column=2, value="TOP 20")
     ws_atc.cell(row=r, column=3, value="Top 20 Therapeutic Subgroups Subtotal")
     ws_atc.cell(row=r, column=5, value=f"=SUM(E{a2_start}:E{a2_end})")
@@ -1845,7 +1845,7 @@ def build_excel_workbook(data: dict[str, pd.DataFrame]) -> Path:
     ws_st.cell(row=r, column=8, value=f"=SUM(H{p_start}:H{p_end})")
     ws_st.cell(row=r, column=9, value=f"=SUM(I{p_start}:I{p_end})")
     ws_st.cell(row=r, column=10, value=f"=H{r}/F{r}")
-    ws_st.cell(row=r, column=11, value="—")
+    ws_st.cell(row=r, column=11, value=" - ")
     apply_row_style(
         ws_st,
         r,
@@ -1912,8 +1912,8 @@ def build_excel_workbook(data: dict[str, pd.DataFrame]) -> Path:
         )
         r += 1
     st_end = r - 1
-    ws_st.cell(row=r, column=1, value="—")
-    ws_st.cell(row=r, column=2, value="—")
+    ws_st.cell(row=r, column=1, value=" - ")
+    ws_st.cell(row=r, column=2, value=" - ")
     ws_st.cell(row=r, column=3, value="US")
     ws_st.cell(row=r, column=4, value="50 States + DC Total / Weighted Avg")
     ws_st.cell(row=r, column=5, value="All Regions")
@@ -1930,7 +1930,7 @@ def build_excel_workbook(data: dict[str, pd.DataFrame]) -> Path:
     ws_st.cell(row=r, column=16, value=f"=K{r}/I{r}")
     ws_st.cell(row=r, column=17, value=f"=K{r}/J{r}")
     ws_st.cell(row=r, column=18, value=float(q12.loc[q12["state_group"] == "50 US States + DC", "brand_spend_share_pct"].iloc[0]) / 100.0)
-    ws_st.cell(row=r, column=19, value="—")
+    ws_st.cell(row=r, column=19, value=" - ")
     apply_row_style(
         ws_st,
         r,
@@ -2021,12 +2021,12 @@ def build_excel_workbook(data: dict[str, pd.DataFrame]) -> Path:
         )
         r += 1
     s1_end = r - 1
-    ws_sp.cell(row=r, column=1, value="—")
-    ws_sp.cell(row=r, column=2, value="—")
+    ws_sp.cell(row=r, column=1, value=" - ")
+    ws_sp.cell(row=r, column=2, value=" - ")
     ws_sp.cell(row=r, column=3, value="Top 25 Specialties Subtotal")
     ws_sp.cell(row=r, column=4, value=f"=SUM(D{s1_start}:D{s1_end})")
     ws_sp.cell(row=r, column=5, value=f"=SUM(E{s1_start}:E{s1_end})")
-    ws_sp.cell(row=r, column=6, value="—")
+    ws_sp.cell(row=r, column=6, value=" - ")
     ws_sp.cell(row=r, column=7, value=f"=SUM(G{s1_start}:G{s1_end})")
     ws_sp.cell(row=r, column=8, value=f"=SUM(H{s1_start}:H{s1_end})")
     ws_sp.cell(row=r, column=9, value=f"=SUM(I{s1_start}:I{s1_end})")

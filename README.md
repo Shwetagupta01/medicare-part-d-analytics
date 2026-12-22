@@ -90,23 +90,18 @@ Across `3,144` drug pairs, **Top 10 drugs drive 30.39% of spend**, **Top 100 dri
 medicare-part-d-analytics/
 ├── data/
 │   ├── raw/                                               # Gitignored large raw CMS CSV, Parquet partitions & PDFs
-│   │   ├── CMS_SPENDING_PROVENANCE.md                     # Official SHA-256 & CMS terms provenance
-│   │   └── README_DATA_SOURCE.txt                         # Raw data placement & RAM-safe guide
+│   │   └── CMS_SPENDING_PROVENANCE.md                     # Official SHA-256 & CMS terms provenance
 │   └── processed/
 │       ├── powerbi_star_schema/                           # 8 pre-built CSV tables (3 dims + 5 facts, $0.00 drift)
 │       ├── sql_outputs/                                   # 20 exported CSV outputs (q01..q20)
-│       ├── Medicare_Part_D_Executive_Workbook.xlsx        # 7-tab formatted Excel workbook (1,307 live formulas)
-│       ├── sample_1000_rows.xlsx                          # Safe 1,000-row raw preview for quick inspection
-│       ├── day1_schema_inspection.txt                     # Day 1 schema, null & suppression profiling log
-│       ├── day2_warehouse_build_log.txt                   # Day 2 DuckDB/SQLite build & reconciliation audit
-│       └── day5_sql_execution_log.txt                     # Day 5-6 20-query execution benchmark (9.08s, 20/20 PASS)
+│       └── Medicare_Part_D_Executive_Workbook.xlsx        # 7-tab formatted Excel workbook (1,307 live formulas)
 ├── scripts/
 │   ├── 00_acquire_cms_mirrors.py                          # Downloads CMS Spending CSV/PDFs, ATC & 2023 Parquet partitions
 │   ├── 01_inspect_raw_data.py                             # Out-of-core DuckDB profiling & CMS reconciliation check
 │   ├── 02_build_clean_warehouse.py                        # Builds DuckDB + SQLite + Star Schema CSVs (3-way & ATC overrides)
 │   ├── 03_run_sql_analytics.py                            # Executes all 20 named SQL queries & exports sql_outputs/
 │   ├── 04_generate_visualizations_and_workbook.py         # Generates 6 x 300 DPI PNGs & 7-tab Excel Executive Workbook
-│   └── 05_generate_presentation_and_pbi_assets.py         # Generates 9-slide Consulting PPTX & Resume/LinkedIn Kit
+│   └── 05_generate_presentation_and_pbi_assets.py         # Generates 9-slide Consulting PPTX & Power BI theme/DAX assets
 ├── sql/
 │   ├── 01_core_kpis.sql                                   # q01–q05: Executive KPIs, 5-yr trend, suppression, 3-way, ATC audit
 │   ├── 02_drug_and_atc_analysis.sql                       # q06–q10: Spend vs volume, ATC L1/L2, competition, Indian Pharma
@@ -115,7 +110,7 @@ medicare-part-d-analytics/
 ├── powerbi/
 │   ├── medicare_consulting_theme.json                     # Ready-to-import Power BI executive color theme
 │   └── dax_measures_copy_paste.dax                        # Column-verified DAX library + dim_year generator
-├── visualizations/                                        # 6 publication-grade 300 DPI PNG charts
+├── visualizations/                                        # 6 high-resolution 300 DPI PNG charts
 ├── reports/
 │   ├── Medicare_Part_D_Executive_Consulting_Brief.md      # Executive summary, 9 insights, 5 recommendations & caveats
 │   ├── Medicare_Part_D_Executive_Consulting_Deck.pdf      # Browser-viewable PDF of executive consulting presentation
@@ -164,10 +159,10 @@ python scripts/02_build_clean_warehouse.py
 # 6. Execute all 20 analytical SQL queries across sql/01..04.sql (exports sql_outputs/)
 python scripts/03_run_sql_analytics.py
 
-# 7. Generate all 6 publication-grade PNG charts & 7-tab formatted Excel Workbook
+# 7. Generate all 6 PNG charts & 7-tab formatted Excel Workbook
 python scripts/04_generate_visualizations_and_workbook.py
 
-# 8. Generate the 9-slide Executive Consulting PPTX & Resume/LinkedIn Kit
+# 8. Generate the 9-slide Executive Consulting PPTX & Power BI assets
 python scripts/05_generate_presentation_and_pbi_assets.py
 ```
 

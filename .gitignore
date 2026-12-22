@@ -23,3 +23,8 @@ data/processed/*.parquet
 reports/Interview_QA_Prep_Sheet.md
 reports/PowerBI_Dashboard_Build_Guide.md
 reports/Resume_and_LinkedIn_Kit.md
+data/raw/README_DATA_SOURCE.txt
+data/processed/day1_schema_inspection.txt
+data/processed/day2_warehouse_build_log.txt
+data/processed/day5_sql_execution_log.txt
+data/processed/sample_1000_rows.xlsx
