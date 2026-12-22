@@ -118,10 +118,8 @@ medicare-part-d-analytics/
 ├── visualizations/                                        # 6 publication-grade 300 DPI PNG charts
 ├── reports/
 │   ├── Medicare_Part_D_Executive_Consulting_Brief.md      # Executive summary, 9 insights, 5 recommendations & caveats
-│   ├── Medicare_Part_D_Executive_Consulting_Deck.pptx     # 9-slide 16:9 widescreen executive consulting presentation
-│   ├── PowerBI_Dashboard_Build_Guide.md                   # Step-by-step Star Schema relationships, DAX & 4-page layout
-│   ├── Interview_QA_Prep_Sheet.md                         # Plain-English technical defense + 12 ZS/IQVIA/Optum Q&As
-│   └── Resume_and_LinkedIn_Kit.md                         # ATS resume bullets + LinkedIn project showcase post
+│   ├── Medicare_Part_D_Executive_Consulting_Deck.pdf      # Browser-viewable PDF of executive consulting presentation
+│   └── Medicare_Part_D_Executive_Consulting_Deck.pptx     # 9-slide 16:9 widescreen executive consulting presentation
 ├── requirements.txt
 ├── .gitignore
 └── README.md
