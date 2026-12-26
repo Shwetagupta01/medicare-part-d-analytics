@@ -171,9 +171,9 @@ python scripts/05_generate_presentation_and_pbi_assets.py
 ## Author
 
 **Shweta Gupta**  
-*Bachelor of Pharmacy (B.Pharm) Student | Healthcare Data Analyst*  
-* Formulation R&D Industrial Trainee, Zoetis  
+*B.Pharm Student | Healthcare Data Analyst*  
+* Veterinary Medicine Research & Development Internee, Zoetis (Formerly Pfizer Animal Health)  
 * Published Author (*STM Journals*)  
 * Certified in Good Clinical Practice (NIDA CTN) & Advanced MS Excel  
 
-LinkedIn: [linkedin.com/in/shweta-gupta](https://linkedin.com/in/shweta-gupta)
+LinkedIn: https://www.linkedin.com/in/guptashweta01/
