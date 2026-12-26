@@ -107,6 +107,7 @@ medicare-part-d-analytics/
 │   ├── 03_geography_and_specialty.sql                     # q11-q15: State per-capita, regions, specialty breakdown
 │   └── 04_high_cost_outliers_and_growth.sql               # q16-q20: Pareto curve, GLP-1 growth, price CAGR, outliers
 ├── powerbi/
+│   ├── Medicare_Part_D_Analytics.pbix                     # Interactive 4-page Power BI Desktop dashboard
 │   ├── medicare_consulting_theme.json                     # Power BI color theme file
 │   └── dax_measures_copy_paste.dax                        # DAX measures for the Power BI model
 ├── visualizations/                                        # 6 PNG charts (300 DPI)
